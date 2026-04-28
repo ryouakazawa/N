@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    img {
+        width: 200px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    #letter {
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 30px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        text-align: left;
+        transition: opacity 1s ease;
+    }
+
+    #letter.show {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Click ↓</h2>
+
+<img src="n.gif" onclick="startLetter()" alt="Clickable GIF">
+
+<div id="letter">
+    <h3>N is for <b>NIGGGG joke NUANCES</b></h3>
+    <p id="text"></p>
+</div>
+
+    <div class="video-link">
+        <p>There’s something I want you to listen to:</p>
+        <a href="https://www.youtube.com/watch?v=nQJEp-k-ogs&list=RDnQJEp-k-ogs&start_radio=1" target="_blank">
+            Click here to watch
+        </a>
+    </div>
+
+<script>
+const message = `This is gonna be different from the previous letters lol. I thought of it since nuances was n't really a I've had to look into understanding until I met you. Disappointing, I know but I gotta by honest. 
+
+Alex and I did discuss you having a wide vocabulary compared to the common folks. Not entirely shocking since you've put in effort into studying and I'm very proud to say that I somehow by a stroke of luck, managed to sneak into your heart. 
+
+I'd like to take this opportunity to thank you for all of the things I've learned all through out our relationship. 
+
+Words that were unfamiliar to me. The kind of mindset you wish your partner would have that I've been trying to apply to myself as well. Thank you Czin.
+
+While I lack most of the things you're looking for, know that I am working to better myself in those regards. My progress is slow which is honestly stings a bit since I'm used to understanding things easily most of the time but I do have a lot of things on my plate right now. 
+
+I just want you to know that I appreciate everything you've done and have been doing this whole time. I do not want to waste your time nor make you feel like I actually am. I'll do everything I can and see how far it takes me. I do hope that you'd still be with me by the time fruition comes.
+
+I love you. I truly do. Madly, deeply do. Miss na miss na kita. I'll be with you ASAP.`;
+
+let index = 0;
+
+function typeWriter() {
+    if (index < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+function startLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.add("show");
+
+    if (index === 0) {
+        typeWriter();
+    }
+}
+</script>
+
+</body>
+</html>
